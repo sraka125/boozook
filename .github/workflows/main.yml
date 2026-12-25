@@ -33,20 +33,21 @@ jobs:
     - name: Install Poetry
       uses: snok/install-poetry@v1
 
-   - run: |
-       poetry install --only main,release --no-root
-       poetry run pip install --no-deps "setuptools<81"
-       poetry build
-       poetry run pip download poetry-core -d dist
-       poetry run pip install --no-index --find-links=dist boozook
-       mv dist dist_old
-       poetry run pyinstaller --onefile -n boozook src/boozook/runner.py
+    - run: |
+        poetry install --only main,release --no-root
+        poetry run pip install --no-deps "setuptools<81"
+        poetry build
+        poetry run pip download poetry-core -d dist
+        poetry run pip install --no-index --find-links=dist boozook
+        mv dist dist_old
+        poetry run pyinstaller --onefile -n boozook src/boozook/runner.py
     # Optionally verify that it works (provided that it does not need user interaction)
     - run: ./dist/boozook --help
     - run: |
-          cp README.md ./dist/README.md
-          poetry run pip-licenses --from=all --format=plain-vertical --with-license-file --no-license-path --with-urls --with-description --output-file ./dist/LICENSE
+        cp README.md ./dist/README.md
+        poetry run pip-licenses --from=all --format=plain-vertical --with-license-file --no-license-path --with-urls --with-description --output-file ./dist/LICENSE
     - uses: actions/upload-artifact@v4
       with:
         name: boozook-${{ runner.os }}
         path: dist/*
+
